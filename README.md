@@ -18,8 +18,8 @@ Me chamo Miguel Tobias de Lima Galvão, sou estudante de Engenharia de Software 
 
 ### 🚀 Projetos
 
-- ☕ **[Cafeteria](https://github.com/SEU_USUARIO/NOME_DO_REPO)**: sistema de uma cafeteria fictícia em Java, desenvolvido na disciplina de POO
-- 🏗️ **[Site PLANAR Pré-Moldados](https://github.com/SEU_USUARIO/NOME_DO_REPO)**: site institucional em HTML e CSS, com foco em layout responsivo
+- ☕ **[Cafeteria](https://github.com/MiguelTobiasGalvao/MiguelTobiasGalvao/tree/main/cafeteria)**: sistema de uma cafeteria fictícia em Java, desenvolvido na disciplina de POO
+- 🏗️ **[Site PLANAR Pré-Moldados](https://github.com/MiguelTobiasGalvao/MiguelTobiasGalvao/tree/main/planar)**: site institucional em HTML e CSS, com foco em layout responsivo
 
 ---
 
