@@ -1,0 +1,510 @@
+/* =========================================================
+   PLANAR PRÉ-MOLDADOS
+   CSS DA PÁGINA DE OBRAS (Logo Ajustada)
+   ========================================================= */
+
+:root {
+  --cor-cabecalho: #4a4a4a;
+  --cor-fundo-cta: #484848;
+  --cor-amarelo: #F5B706;
+  --cor-amarelo-hover: #DCA500;
+  --cor-texto-escuro: #222222;
+  --cor-texto-suave: #666666;
+  --cor-fundo-pagina: #ffffff;
+  --cor-borda: #e0e0e0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cor-fundo-pagina);
+  color: var(--cor-texto-escuro);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+/* =========================================================
+1. FAIXA SUPERIOR AMARELA
+   ========================================================= */
+
+.barra-superior {
+  width: 100%;
+  background: var(--cor-amarelo);
+  color: #222222;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.barra-superior > .container {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 4px 20px;
+}
+
+.barra-contatos {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.barra-contatos a {
+  color: #222222;
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.barra-contatos a:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+
+.barra-contatos .separador {
+  color: #554100;
+}
+
+.barra-horario {
+  white-space: nowrap;
+  color: #222222;
+}
+
+
+/* =========================================================
+2. CABEÇALHO E MENU PRINCIPAL
+   ========================================================= */
+
+.header {
+  background-color: var(--cor-cabecalho);
+  padding: 18px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  min-height: 60px;
+}
+
+/* Logo Ajustada (Tamanho da Referência) */
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo img {
+  max-height: 110px;
+  width: auto;
+  display: block;
+}
+
+/* Menu de Navegação */
+.menu {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.menu a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 18px;
+  padding: 6px 0;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu a:hover,
+.menu a.ativo {
+  color: var(--cor-amarelo);
+  border-bottom: 2px solid var(--cor-amarelo);
+}
+
+/* Botão Fale Conosco (WhatsApp) */
+.btn-header-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  background: var(--cor-amarelo);
+  color: #222222;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-header-whatsapp:hover {
+  background: var(--cor-amarelo-hover);
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+3. BANNER E CONTEÚDO DE OBRAS
+   ========================================================= */
+
+.page-banner {
+  padding: 40px 0 20px 0;
+}
+
+.page-banner h1 {
+  font-size: 2.2rem;
+  color: var(--cor-texto-escuro);
+  margin-bottom: 10px;
+}
+
+.page-banner p {
+  color: var(--cor-texto-suave);
+  font-size: 1rem;
+}
+
+.categoria-produtos {
+  padding: 30px 0;
+}
+
+.categoria-produtos h2 {
+  font-size: 1.6rem;
+  color: var(--cor-texto-escuro);
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--cor-borda);
+}
+
+.produtos-grid {
+  display: grid;
+  gap: 20px;
+}
+
+main > section.categoria-produtos:nth-of-type(2) .produtos-grid,
+main > section.categoria-produtos:nth-of-type(4) .produtos-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+main > section.categoria-produtos:nth-of-type(3) .produtos-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Card do Produto */
+.produto-card {
+  background: #ffffff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.obra-linha {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.imagens-obras {
+  flex: 1 1 50%;
+  max-width: 50%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.obra-texto {
+  flex: 1 1 50%;
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+}
+
+.obra-texto h3 {
+  margin-top: 0;
+  color: var(--cor-amarelo);
+}
+
+.obra-texto p {
+  line-height: 1.6;
+  color: var(--cor-fundo-cta);
+}
+
+@media (max-width: 768px) {
+  .obra-linha {
+    flex-direction: column;
+  }
+
+  .imagens-obras {
+    max-width: 100%;
+    height: 220px;
+  }
+}
+
+.posicao-h3 {
+  position: relative;
+  top: 20px;
+}
+
+.container-imagens {
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-bottom: 50px;
+  padding: 0 20px;
+}
+
+.titulo-obras {
+  text-align: right;
+  color: var(--cor-amarelo);
+}
+
+
+/* =========================================================
+4. RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  main > section.categoria-produtos:nth-of-type(2) .produtos-grid,
+  main > section.categoria-produtos:nth-of-type(3) .produtos-grid,
+  main > section.categoria-produtos:nth-of-type(4) .produtos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1000px) {
+  .footer-conteudo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+  }
+}
+
+@media (max-width: 800px) {
+  .header .container {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .barra-superior > .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 600px) {
+  main > section.categoria-produtos:nth-of-type(2) .produtos-grid,
+  main > section.categoria-produtos:nth-of-type(3) .produtos-grid,
+  main > section.categoria-produtos:nth-of-type(4) .produtos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-contato {
+    padding-top: 45px;
+  }
+
+  .footer-conteudo {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-bottom: 35px;
+  }
+
+  .footer-base {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+
+/* =========================================================
+5. SEÇÃO CTA DE ORÇAMENTO E RODAPÉ
+   ========================================================= */
+
+.cta-orcamento {
+  background-color: var(--cor-fundo-cta);
+  color: #ffffff;
+  text-align: center;
+  padding: 60px 20px;
+  margin-top: 50px;
+}
+
+.cta-orcamento h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.cta-orcamento p {
+  color: #dddddd;
+  font-size: 0.95rem;
+  margin-bottom: 25px;
+}
+
+.btn-cta {
+  display: inline-block;
+  background-color: var(--cor-amarelo);
+  color: #222222;
+  padding: 12px 30px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-cta:hover {
+  background-color: var(--cor-amarelo-hover);
+  transform: translateY(-2px);
+}
+
+.footer-contato {
+  width: 100%;
+  padding: 60px 0 0;
+  background: var(--cor-cabecalho);
+  color: #ffffff;
+}
+
+.footer-conteudo {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1.3fr 1fr;
+  gap: 35px;
+  padding-bottom: 42px;
+}
+
+.footer-marca img {
+  width: auto;
+  max-width: 175px;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+.footer-marca > p {
+  max-width: 330px;
+  margin: 18px 0;
+  color: #eeeeee;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.footer-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cor-amarelo);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-whatsapp:hover {
+  text-decoration: underline;
+}
+
+.footer-links,
+.footer-horarios {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer-links h3,
+.footer-horarios h3 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.footer-links > a,
+.footer-links > p,
+.footer-horarios > p,
+.footer-horarios > strong {
+  margin: 0;
+  color: #eeeeee;
+  font-size: 12px;
+  line-height: 1.8;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.footer-links > a:hover {
+  color: var(--cor-amarelo);
+}
+
+.footer-links .footer-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-links .footer-instagram svg {
+  flex-shrink: 0;
+}
+
+.footer-horarios > strong {
+  margin-top: -10px;
+  color: #ffffff;
+}
+
+.footer-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-base p,
+.footer-base a {
+  margin: 0;
+  color: #eeeeee;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.footer-base a:hover {
+  color: var(--cor-amarelo);
+}

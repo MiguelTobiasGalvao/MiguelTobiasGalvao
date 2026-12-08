@@ -1,0 +1,994 @@
+/* =========================================================
+    PLANAR PRÉ-MOLDADOS
+    CSS COMPLETO - PÁGINA DE CONTATO (Logo Ajustada)
+    ========================================================= */
+
+
+    /* =========================================================
+1. VARIÁVEIS E CONFIGURAÇÕES GERAIS
+    ========================================================= */
+
+    :root {
+        --cor-amarelo: #F5B706;
+        --cor-amarelo-escuro: #D6A900;
+        --cor-amarelo-hover: #DCA500;
+        --cor-cabecalho: #4A4A4A;
+
+        --cor-texto-escuro: #333333;
+        --cor-texto-suave: #666666;
+
+        --cor-fundo-claro: #F5F5F5;
+        --cor-branco: #FFFFFF;
+        --cor-borda: #E2E2E2;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--cor-texto-escuro);
+        background: var(--cor-branco);
+        line-height: 1.6;
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+        font: inherit;
+    }
+
+    .container {
+        width: min(1200px, 90%);
+        margin: 0 auto;
+    }
+
+
+    /* =========================================================
+2. CABEÇALHO E MENU PRINCIPAL (PADRONIZADO COM A REFERÊNCIA)
+    ========================================================= */
+
+    .header,
+    .header-contato {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        width: 100%;
+        padding: 18px 0;
+        background-color: var(--cor-cabecalho);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .header > .container,
+    .header-contato > .container,
+    .header-contato .header-conteudo {
+        min-height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+    }
+
+
+    /* Logo Ajustada (Tamanho da Referência) */
+
+    .logo {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .logo img {
+        max-height: 115px;
+        width: auto;
+        max-width: none;
+        display: block;
+    }
+
+
+    /* Navegação */
+
+    .menu {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .menu ul {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .menu li {
+        margin: 0;
+        padding: 0;
+    }
+
+    .menu a {
+        display: inline-block;
+        padding: 6px 0;
+        color: var(--cor-branco);
+        font-size: 18px;
+        font-weight: 700;
+        white-space: nowrap;
+        border-bottom: 2px solid transparent;
+        transition:
+            color 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .menu a:hover,
+    .menu a.ativo {
+        color: var(--cor-amarelo);
+        border-bottom-color: var(--cor-amarelo);
+    }
+
+
+    /* Botão do cabeçalho */
+
+    .btn-header-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-shrink: 0;
+        padding: 12px 28px;
+        border: none;
+        border-radius: 8px;
+        background: var(--cor-amarelo);
+        color: #222222;
+        font-size: 15px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition:
+            background-color 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    .btn-header-whatsapp:hover {
+        background: var(--cor-amarelo-hover);
+        transform: translateY(-2px);
+    }
+
+
+    /* =========================================================
+3. BANNER PRINCIPAL
+    ========================================================= */
+
+    .banner-contato {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        min-height: 420px;
+        overflow: hidden;
+        background-color: #777777;
+        background-image: url("../img/banner-contato.jpg");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .banner-overlay {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(
+            90deg,
+            rgba(35, 35, 35, 0.78) 0%,
+            rgba(35, 35, 35, 0.48) 60%,
+            rgba(35, 35, 35, 0.35) 100%
+        );
+    }
+
+    .banner-contato-conteudo {
+        display: grid;
+        grid-template-columns: 1fr 0.9fr;
+        align-items: center;
+        gap: 65px;
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .subtitulo-banner {
+        display: inline-block;
+        margin-bottom: 14px;
+        color: var(--cor-amarelo);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .banner-titulo h1 {
+        max-width: 600px;
+        margin: 0;
+        color: #EAEAEA;
+        font-size: clamp(34px, 4vw, 52px);
+        line-height: 1.15;
+        letter-spacing: -1px;
+    }
+
+    .banner-titulo h1 span {
+        display: block;
+        color: var(--cor-amarelo);
+    }
+
+    .banner-descricao p {
+        max-width: 490px;
+        margin: 0 0 15px;
+        color: #D8D8D8;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .banner-descricao p:last-child {
+        margin-bottom: 0;
+    }
+
+
+    /* =========================================================
+4. SEÇÃO PRINCIPAL DE CONTATO
+    ========================================================= */
+
+    .secao-contato {
+        padding: 80px 0;
+        background: var(--cor-branco);
+    }
+
+    .grid-contato {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
+        align-items: start;
+        gap: 55px;
+    }
+
+
+    /* Títulos e textos */
+
+    .etiqueta-secao {
+        display: inline-block;
+        margin-bottom: 10px;
+        color: var(--cor-amarelo-escuro);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .contato-info h2,
+    .contato-form-container h2 {
+        margin: 0 0 16px;
+        color: var(--cor-texto-escuro);
+        font-size: clamp(26px, 3vw, 34px);
+        line-height: 1.25;
+    }
+
+    .texto-intro-contato,
+    .descricao-formulario {
+        margin: 0 0 25px;
+        color: var(--cor-texto-suave);
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .titulo-informacoes {
+        margin: 28px 0 16px;
+        color: var(--cor-texto-escuro);
+        font-size: 17px;
+    }
+
+
+    /* =========================================================
+5. CARTÕES DE WHATSAPP
+    ========================================================= */
+
+    .whatsapp-atendimento {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .item-whatsapp {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 17px;
+        border: 1px solid var(--cor-borda);
+        border-radius: 5px;
+        background: var(--cor-branco);
+        transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    .item-whatsapp:hover {
+        border-color: var(--cor-amarelo);
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+        transform: translateY(-2px);
+    }
+
+    .icone-contato {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        border-radius: 4px;
+        background: var(--cor-amarelo);
+        color: var(--cor-texto-escuro);
+        font-size: 21px;
+        font-weight: 700;
+    }
+
+    .texto-contato {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+    }
+
+    .texto-contato strong {
+        color: var(--cor-texto-escuro);
+        font-size: 14px;
+    }
+
+    .texto-contato small {
+        color: var(--cor-texto-suave);
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .texto-contato b {
+        margin-top: 3px;
+        color: var(--cor-amarelo-escuro);
+        font-size: 13px;
+    }
+
+
+    /* =========================================================
+6. INFORMAÇÕES DA EMPRESA
+    ========================================================= */
+
+    .lista-contatos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 18px;
+        margin-bottom: 30px;
+    }
+
+    .item-informacao {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .item-informacao .icone-contato {
+        flex-basis: 40px;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .item-informacao > div {
+        min-width: 0;
+    }
+
+    .item-informacao strong {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--cor-texto-escuro);
+        font-size: 13px;
+    }
+
+    .item-informacao p {
+        margin: 0 0 5px;
+        color: var(--cor-texto-suave);
+        font-size: 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .item-informacao a {
+        transition: color 0.2s ease;
+    }
+
+    .item-informacao a:hover {
+        color: var(--cor-amarelo-escuro);
+    }
+
+
+    /* =========================================================
+7. MAPA
+    ========================================================= */
+
+    .mapa-contato {
+        width: 100%;
+        height: 240px;
+        overflow: hidden;
+        border: 1px solid var(--cor-borda);
+        border-radius: 5px;
+        background: var(--cor-fundo-claro);
+    }
+
+    .mapa-contato iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+
+    /* =========================================================
+8. FORMULÁRIO DE CONTATO
+    ========================================================= */
+
+    .contato-form-container {
+        padding: 35px;
+        border: 1px solid var(--cor-borda);
+        border-radius: 5px;
+        background: var(--cor-fundo-claro);
+    }
+
+    .contato-form-container h2 {
+        font-size: 29px;
+    }
+
+    .contato-form-container .descricao-formulario {
+        margin-bottom: 25px;
+    }
+
+    .contato-form {
+        display: flex;
+        flex-direction: column;
+        gap: 17px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        min-width: 0;
+    }
+
+    .form-group label {
+        color: var(--cor-texto-escuro);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        min-width: 0;
+        padding: 13px 14px;
+        border: 1px solid #D5D5D5;
+        border-radius: 4px;
+        outline: none;
+        background: var(--cor-branco);
+        color: var(--cor-texto-escuro);
+        font-size: 13px;
+        transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .form-group input,
+    .form-group select {
+        min-height: 46px;
+    }
+
+    .form-group textarea {
+        min-height: 135px;
+        resize: vertical;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+        color: #888888;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: var(--cor-amarelo-escuro);
+        box-shadow: 0 0 0 3px rgba(224, 172, 0, 0.15);
+    }
+
+    .form-group select {
+        cursor: pointer;
+    }
+
+
+    /* Campos lado a lado */
+
+    .form-group-duplo {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+
+    /* Botão de envio */
+
+    .btn-enviar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+        min-height: 48px;
+        padding: 13px 20px;
+        border: none;
+        border-radius: 4px;
+        background: var(--cor-amarelo);
+        color: var(--cor-texto-escuro);
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+            background 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    .btn-enviar:hover {
+        background: #F2C642;
+        transform: translateY(-1px);
+    }
+
+    .aviso-formulario {
+        margin: -5px 0 0;
+        color: var(--cor-texto-suave);
+        font-size: 11px;
+    }
+
+
+    /* =========================================================
+9. BANNER FINAL DE ORÇAMENTO
+    ========================================================= */
+
+    .banner-orcamento {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 340px;
+        padding: 65px 0;
+        overflow: hidden;
+        text-align: center;
+        background-color: #E8E8E8;
+        background-image: none;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .banner-orcamento-overlay {
+        display: none;
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: rgba(40, 40, 40, 0.68);
+    }
+
+    .banner-orcamento-conteudo {
+        max-width: 850px;
+    }
+
+    .banner-orcamento-conteudo .etiqueta-secao {
+        color: #8A6500;
+    }
+
+    .banner-orcamento-conteudo h2 {
+        margin: 0 0 18px;
+        color: #222222;
+        font-size: clamp(29px, 4vw, 44px);
+        line-height: 1.25;
+    }
+
+    .banner-orcamento-conteudo h2 span {
+        display: block;
+        color: var(--cor-amarelo);
+    }
+
+    .banner-orcamento-conteudo p {
+        max-width: 650px;
+        margin: 0 auto 25px;
+        color: #4A4A4A;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .btn-orcamento {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 14px 24px;
+        border-radius: 4px;
+        background: var(--cor-amarelo);
+        color: var(--cor-texto-escuro);
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        transition: background 0.2s ease;
+    }
+
+    .btn-orcamento:hover {
+        background: #F2C642;
+    }
+
+
+    /* =========================================================
+10. RODAPÉ
+    ========================================================= */
+
+    .footer-contato {
+        padding: 60px 0 0;
+        background: var(--cor-cabecalho);
+        color: var(--cor-branco);
+    }
+
+    .footer-conteudo {
+        display: grid;
+        grid-template-columns: 1.4fr 0.8fr 1.3fr 1fr;
+        gap: 35px;
+        padding-bottom: 42px;
+    }
+
+
+    /* Marca */
+
+    .footer-marca img {
+        width: auto;
+        max-width: 175px;
+        max-height: 65px;
+        object-fit: contain;
+    }
+
+    .footer-marca > p {
+        max-width: 330px;
+        margin: 18px 0;
+        color: #EEEEEE;
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .footer-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--cor-amarelo);
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .footer-whatsapp:hover {
+        text-decoration: underline;
+    }
+
+
+    /* Colunas do rodapé */
+
+    .footer-links,
+    .footer-horarios {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .footer-links h3,
+    .footer-horarios h3 {
+        margin: 0 0 10px;
+        color: var(--cor-branco);
+        font-size: 14px;
+    }
+
+    .footer-links > a,
+    .footer-links > p,
+    .footer-horarios > p,
+    .footer-horarios > strong {
+        margin: 0;
+        color: #EEEEEE;
+        font-size: 12px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-links > a:hover {
+        color: var(--cor-amarelo);
+    }
+
+    .footer-links .footer-instagram {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .footer-links .footer-instagram svg {
+        flex-shrink: 0;
+    }
+
+    .footer-horarios > strong {
+        margin-top: -10px;
+        color: var(--cor-branco);
+    }
+
+
+    /* Botão do rodapé */
+
+    .btn-footer-orcamento {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 11px 15px;
+        border-radius: 3px;
+        background: var(--cor-amarelo);
+        color: var(--cor-texto-escuro);
+        font-size: 11px;
+        font-weight: 800;
+        transition: background 0.2s ease;
+    }
+
+    .btn-footer-orcamento:hover {
+        background: #F2C642;
+    }
+
+
+    /* Base do rodapé */
+
+    .footer-base {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 20px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .footer-base p,
+    .footer-base a {
+        margin: 0;
+        color: #EEEEEE;
+        font-size: 11px;
+    }
+
+    .footer-base a:hover {
+        color: var(--cor-amarelo);
+    }
+
+
+    /* =========================================================
+11. RESPONSIVIDADE - TABLETS
+    ========================================================= */
+
+    @media (max-width: 1000px) {
+
+        /* Cabeçalho */
+
+        .header > .container,
+        .header-contato > .container,
+        .header-contato .header-conteudo {
+            flex-wrap: wrap;
+            gap: 12px 20px;
+        }
+
+        .menu {
+            margin: 0;
+        }
+
+        .menu ul {
+            flex-wrap: wrap;
+            gap: 10px 18px;
+        }
+
+        /* Banner */
+
+        .banner-contato-conteudo {
+            gap: 35px;
+        }
+
+        /* Conteúdo */
+
+        .grid-contato {
+            gap: 30px;
+        }
+
+        .contato-form-container {
+            padding: 27px;
+        }
+
+        /* Rodapé */
+
+        .footer-conteudo {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 35px;
+        }
+    }
+
+
+    /* =========================================================
+12. RESPONSIVIDADE - CELULARES
+    ========================================================= */
+
+    @media (max-width: 600px) {
+
+        .container {
+            width: calc(100% - 32px);
+        }
+
+        /* Cabeçalho */
+
+        .header > .container,
+        .header-contato > .container,
+        .header-contato .header-conteudo {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .logo img {
+            max-height: 90px;
+            width: auto;
+        }
+
+        .menu {
+            width: 100%;
+        }
+
+        .menu ul {
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+        }
+
+        .menu a {
+            font-size: 15px;
+        }
+
+        .btn-header-whatsapp {
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+
+        /* Banner principal */
+
+        .banner-contato {
+            min-height: auto;
+        }
+
+        .banner-contato-conteudo {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding-top: 55px;
+            padding-bottom: 55px;
+        }
+
+        .banner-titulo h1 {
+            font-size: 35px;
+        }
+
+        .banner-descricao p {
+            font-size: 13px;
+        }
+
+        /* Seção de contato */
+
+        .secao-contato {
+            padding: 50px 0;
+        }
+
+        .grid-contato {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .contato-info h2,
+        .contato-form-container h2 {
+            font-size: 27px;
+        }
+
+        .lista-contatos {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .mapa-contato {
+            height: 220px;
+        }
+
+        /* Formulário */
+
+        .contato-form-container {
+            padding: 24px 18px;
+        }
+
+        .form-group-duplo {
+            grid-template-columns: 1fr;
+        }
+
+        /* Banner de orçamento */
+
+        .banner-orcamento {
+            min-height: 320px;
+            padding: 50px 0;
+        }
+
+        .banner-orcamento-conteudo h2 {
+            font-size: 30px;
+        }
+
+        /* Rodapé */
+
+        .footer-contato {
+            padding-top: 45px;
+        }
+
+        .footer-conteudo {
+            grid-template-columns: 1fr;
+            gap: 30px;
+            padding-bottom: 35px;
+        }
+
+        .footer-base {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+    }
+
+
+    /* =========================================================
+13. ACESSIBILIDADE
+    ========================================================= */
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 2px solid var(--cor-amarelo-escuro);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+        }
+    }

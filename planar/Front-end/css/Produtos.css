@@ -1,0 +1,771 @@
+/* =========================================================
+   PLANAR PRÉ-MOLDADOS
+   CSS COMPLETO - PÁGINA DE PRODUTOS
+   ========================================================= */
+
+/* =========================================================
+1. VARIÁVEIS E CONFIGURAÇÕES GERAIS
+   ========================================================= */
+
+:root {
+    --cor-cabecalho: #4a4a4a;
+    --cor-fundo-cta: #484848;
+
+    --cor-amarelo: #F5B706;
+    --cor-amarelo-hover: #DCA500;
+
+    --cor-texto-escuro: #222222;
+    --cor-texto-suave: #666666;
+
+    --cor-fundo-pagina: #ffffff;
+    --cor-borda: #e0e0e0;
+
+    --sombra-card: 0 5px 15px rgba(0, 0, 0, 0.08);
+    --transicao: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--cor-fundo-pagina);
+    color: var(--cor-texto-escuro);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    transition: var(--transicao);
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+/* =========================================================
+2. FAIXA SUPERIOR AMARELA
+   ========================================================= */
+
+.barra-superior {
+    width: 100%;
+    background-color: var(--cor-amarelo);
+    color: #222222;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.barra-superior > .container {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.barra-contatos {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.barra-contatos a {
+    color: #222222;
+    text-decoration: none;
+}
+
+.barra-contatos a:hover {
+    color: #000000;
+    text-decoration: underline;
+}
+
+.barra-contatos .separador {
+    color: #554100;
+}
+
+.barra-horario {
+    color: #222222;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+3. CABEÇALHO E MENU PRINCIPAL
+   ========================================================= */
+
+.header {
+    width: 100%;
+    background-color: var(--cor-cabecalho);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header .container {
+    min-height: 110px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: 110px;
+    max-width: 240px;
+    object-fit: contain;
+}
+
+/* MENU */
+
+.menu {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.menu ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.menu a {
+    display: inline-block;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 6px 0;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    color: var(--cor-amarelo);
+    border-bottom-color: var(--cor-amarelo);
+}
+
+/* BOTÃO WHATSAPP */
+
+.btn-header-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    padding: 12px 25px;
+
+    background-color: var(--cor-amarelo);
+    color: #222222;
+
+    border-radius: 7px;
+    border: none;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-header-whatsapp:hover {
+    background-color: var(--cor-amarelo-hover);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+4. TÍTULO E INTRODUÇÃO DA PÁGINA
+   ========================================================= */
+
+.page-banner {
+    padding: 45px 0 25px;
+}
+
+.page-banner h1 {
+    color: var(--cor-texto-escuro);
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.page-banner p {
+    color: var(--cor-texto-suave);
+    font-size: 1rem;
+    max-width: 850px;
+}
+
+
+/* =========================================================
+5. CATEGORIAS DE PRODUTOS
+   ========================================================= */
+
+.categoria-produtos {
+    padding: 30px 0 40px;
+}
+
+.categoria-produtos h2 {
+    color: var(--cor-texto-escuro);
+    font-size: 1.6rem;
+    font-weight: 700;
+
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+
+    border-bottom: 2px solid var(--cor-borda);
+}
+
+/* GRADE DE PRODUTOS */
+
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* Pavimentação - 3 colunas */
+
+main > section.categoria-produtos:nth-of-type(2) .produtos-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Urbanização - 4 colunas */
+
+main > section.categoria-produtos:nth-of-type(3) .produtos-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Drenagem - 3 colunas */
+
+main > section.categoria-produtos:nth-of-type(4) .produtos-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* =========================================================
+6. CARDS DOS PRODUTOS
+   ========================================================= */
+
+.produto-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+
+    min-width: 0;
+    padding: 20px;
+
+    background-color: #ffffff;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 9px;
+
+    text-align: center;
+
+    transition: transform var(--transicao),
+                box-shadow var(--transicao),
+                border-color var(--transicao);
+}
+
+.produto-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--cor-amarelo);
+    box-shadow: var(--sombra-card);
+}
+
+/* IMAGENS DOS PRODUTOS */
+
+.produto-card img {
+    display: block;
+
+    width: 100%;
+    max-width: 200px;
+    height: 150px;
+
+    object-fit: contain;
+
+    margin: 0 auto 15px;
+}
+
+/* INFORMAÇÕES */
+
+.produto-info {
+    width: 100%;
+}
+
+.produto-info h3 {
+    color: var(--cor-texto-escuro);
+    font-size: 1.05rem;
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+.produto-info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.produto-info li {
+    color: var(--cor-texto-suave);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+7. CHAMADA PARA ORÇAMENTO
+   ========================================================= */
+
+.cta-orcamento {
+    background-color: var(--cor-fundo-cta);
+    color: #ffffff;
+
+    text-align: center;
+
+    padding: 60px 20px;
+    margin-top: 40px;
+}
+
+.cta-orcamento h2 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.cta-orcamento p {
+    color: #dddddd;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+/* BOTÃO CTA */
+
+.btn-cta {
+    display: inline-block;
+
+    padding: 12px 30px;
+
+    background-color: var(--cor-amarelo);
+    color: #222222;
+
+    border-radius: 6px;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: var(--transicao);
+}
+
+.btn-cta:hover {
+    background-color: var(--cor-amarelo-hover);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+8. RODAPÉ
+   ========================================================= */
+
+.footer-contato {
+    width: 100%;
+    padding: 60px 0 0;
+    background-color: var(--cor-cabecalho);
+    color: #ffffff;
+}
+
+.footer-conteudo {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1.3fr 1fr;
+    gap: 35px;
+    padding-bottom: 42px;
+}
+
+.footer-marca img {
+    width: auto;
+    max-width: 175px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.footer-marca > p {
+    max-width: 330px;
+    margin: 18px 0;
+    color: #eeeeee;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.footer-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cor-amarelo);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.footer-whatsapp:hover {
+    text-decoration: underline;
+}
+
+.footer-links,
+.footer-horarios {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.footer-links h3,
+.footer-horarios h3 {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.footer-links > a,
+.footer-links > p,
+.footer-horarios > p,
+.footer-horarios > strong {
+    margin: 0;
+    color: #eeeeee;
+    font-size: 12px;
+    line-height: 1.8;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.footer-links > a:hover {
+    color: var(--cor-amarelo);
+}
+
+.footer-links .footer-instagram {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-links .footer-instagram svg {
+    flex-shrink: 0;
+}
+
+.footer-horarios > strong {
+    margin-top: -10px;
+    color: #ffffff;
+}
+
+.footer-base {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-base p,
+.footer-base a {
+    margin: 0;
+    color: #eeeeee;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.footer-base a:hover {
+    color: var(--cor-amarelo);
+}
+
+
+/* =========================================================
+9. RESPONSIVIDADE - NOTEBOOKS E TELAS MENORES
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .header .container {
+        gap: 18px;
+    }
+
+    .logo img {
+        max-height: 100px;
+        max-width: 210px;
+    }
+
+    .menu ul {
+        gap: 18px;
+    }
+
+    .menu a {
+        font-size: 15px;
+    }
+
+    .btn-header-whatsapp {
+        padding: 11px 18px;
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+10. RESPONSIVIDADE - TABLETS
+   ========================================================= */
+
+@media (max-width: 1000px) {
+    .footer-conteudo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .header {
+        position: relative;
+    }
+
+    .header .container {
+        flex-direction: column;
+        justify-content: center;
+        gap: 15px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .logo img {
+        max-height: 100px;
+    }
+
+    .menu {
+        margin: 0;
+        width: 100%;
+    }
+
+    .menu ul {
+        flex-wrap: wrap;
+        gap: 15px 25px;
+    }
+
+    .barra-superior > .container {
+        flex-wrap: wrap;
+    }
+
+    .produtos-grid,
+    main > section.categoria-produtos:nth-of-type(2) .produtos-grid,
+    main > section.categoria-produtos:nth-of-type(3) .produtos-grid,
+    main > section.categoria-produtos:nth-of-type(4) .produtos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+11. RESPONSIVIDADE - CELULARES
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* FAIXA SUPERIOR */
+
+    .barra-superior {
+        font-size: 12px;
+    }
+
+    .barra-superior > .container {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 15px;
+    }
+
+    .barra-contatos {
+        justify-content: center;
+        gap: 10px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .barra-horario {
+        white-space: normal;
+        text-align: center;
+    }
+
+    /* CABEÇALHO */
+
+    .header .container {
+        gap: 12px;
+    }
+
+    .logo img {
+        max-height: 85px;
+        max-width: 190px;
+    }
+
+    /* MENU */
+
+    .menu ul {
+        gap: 10px 18px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .btn-header-whatsapp {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+    /* INTRODUÇÃO */
+
+    .page-banner {
+        padding: 30px 0 15px;
+    }
+
+    .page-banner h1 {
+        font-size: 1.8rem;
+    }
+
+    .page-banner p {
+        font-size: 0.9rem;
+    }
+
+    /* CATEGORIAS */
+
+    .categoria-produtos {
+        padding: 25px 0;
+    }
+
+    .categoria-produtos h2 {
+        font-size: 1.35rem;
+        margin-bottom: 20px;
+    }
+
+    /* PRODUTOS */
+
+    .produtos-grid,
+    main > section.categoria-produtos:nth-of-type(2) .produtos-grid,
+    main > section.categoria-produtos:nth-of-type(3) .produtos-grid,
+    main > section.categoria-produtos:nth-of-type(4) .produtos-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .produto-card {
+        max-width: 400px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 18px;
+    }
+
+    .produto-card img {
+        height: 160px;
+        max-width: 220px;
+    }
+
+    .produto-info h3 {
+        font-size: 1rem;
+    }
+
+    /* CTA */
+
+    .cta-orcamento {
+        padding: 40px 15px;
+    }
+
+    .cta-orcamento h2 {
+        font-size: 1.5rem;
+    }
+
+    /* RODAPÉ */
+
+    .footer-contato {
+        padding-top: 45px;
+    }
+
+    .footer-conteudo {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding-bottom: 35px;
+    }
+
+    .footer-base {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+
+/* =========================================================
+12. TELAS MUITO PEQUENAS
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .logo img {
+        max-height: 75px;
+        max-width: 170px;
+    }
+
+    .menu ul {
+        gap: 8px 13px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .barra-contatos {
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    .produto-card {
+        padding: 15px;
+    }
+}
