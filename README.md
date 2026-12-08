@@ -27,8 +27,13 @@ Me chamo Miguel Tobias de Lima Galvão, sou estudante de Engenharia de Software 
 
 - ☕ Estudando **Java** e orientação a objetos com foco em backend
 - 💰 Desenvolvendo um **app de gestão financeira pessoal** em Java puro (POO)
-- 🤝 Participando de um projeto em equipe que conecta **voluntários e ONGs** (API, testes e code review)
 - 🎓 Cursando Engenharia de Software na UnB
+
+---
+
+### 🚀 Projetos concluídos
+
+- 🤝 **VolunJá**: plataforma que conecta voluntários e ONGs, desenvolvida em equipe com metodologia ágil (Scrum e XP), incluindo API, testes e code review
 
 ---
 
