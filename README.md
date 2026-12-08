@@ -4,22 +4,7 @@
 
 Me chamo Miguel Tobias de Lima Galvão, sou estudante de Engenharia de Software na UnB (campus Gama, FGA). Estou construindo minha trajetória para atuar como Desenvolvedor Java Backend, com interesse especial em sistemas financeiros e bancários. Aprendo praticando: resolvo os problemas por conta própria, busco feedback e refino o código até entender de verdade o que escrevi.
 
-<p align="left">
-    <a href="https://github.com/SEU_USUARIO?tab=repositories&sort=stargazers">
-        <img
-            alt="Total de estrelas"
-            title="Total de estrelas GitHub"
-            src="https://custom-icon-badges.demolab.com/github/stars/SEU_USUARIO?color=55960c&style=for-the-badge&labelColor=488207&logo=star&label=estrelas"
-        />
-    </a>
-    <a href="https://github.com/SEU_USUARIO?tab=followers">
-        <img
-            alt="Seguidores"
-            title="Me siga no GitHub"
-            src="https://custom-icon-badges.demolab.com/github/followers/SEU_USUARIO?color=236ad3&labelColor=1155ba&style=for-the-badge&logo=github&label=Seguidores&logoColor=white"
-        />
-    </a>
-</p>
+
 
 ---
 
